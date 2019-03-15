@@ -1,8 +1,8 @@
 # This page tracks the milestones to achieve for the Practical compiler.
 
 ## The Turing Complete Stage
-* Define and call functions
-* Integer literals
+* Define and call functions ✓
+* Integer literals ✓
 * String literals
 * "Hello, world" running
 * Integer operations
