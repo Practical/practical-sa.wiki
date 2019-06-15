@@ -47,25 +47,11 @@ The following are not legal binary literals:
 
 ==== Octal Integers ====
 
-Octal integers start with <code>0o</code> or <code>0O</code> (a zero followed by the letter Oh), followed by one or more octal digits (0-7). The digits MAY have any number of underscores between them, but the literal MAY NOT begin with an underscore or have an underscore between the leading 0 and the O.<ref>
-C defines octal literals as those starting with 0. This has proven dangerously confusing, both when programmers accidentally defining a literal as octal when they intends for it to be decimal, and when programmers mistakenly intends to write an octal literal but leaves the leading zero out<ref>as evident by programs on Unix creating files with the permission <code>-wxrw--wt</code>, which in decimal is <code>755</code>, actually intending <code>rwxr-xr-x</code>.
-
-While 0 and O are confusingly similar, mistakes are easily spotted by the compiler. A programmer reading the literal might confuse this with two actual zeros, but that just looks like a C octal literal. A programmer writing <code>00755</code> instead of <code>0o755</code> will cause the compiler to complain that a decimal literal may not begin with 0.</ref>
-
-Due to the similarity between 0 and O, the programmer SHOULD place an underscore between the <code>0o</code> sequence and the actual digits.
-
-All of the following are legal octal literals:
-* 0o00123
-* 0o_1__2______3
-* 0O000
-
-All of the following are not legal octal literals:
-* 0o___ (no digits)
-* _0o73 (a legal [[#Identifiers|identifier]])
-* 0_O11 (underscore between 0 and O)
-* 0o38 (8 is not an octal digit)
+Practical has no octal literal integers built into the language's syntax. A TBD library function will be used to specify octal literals.
 
 === String Literals ===
+
+TBD
 
 === Compound Literals ===
 
