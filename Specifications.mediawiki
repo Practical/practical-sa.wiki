@@ -101,7 +101,17 @@ EXPRESSION -> IDENTIFIER
 
 EXPRESSION -> EXPRESSION ( FUNC_CALL_ARGUMENTS )
 
-EXPRESSION -> TBD // operators
+EXPRESSION -> EXPRESSION op EXPRESSION
+
+EXPRESSION -> EXPRESSION op
+
+EXPRESSION -> op EXPRESSION<ref>For list of actual operators and their precedence, see https://github.com/Practical/practical-sa/wiki/Operators</ref>
+
+EXPRESSION -> cast_type ! TEMPLATE_PARAM ( EXPRESSION )
+
+TEMPLATE_PARAM -> id
+
+TEMPLATE_PARAM -> ( EXPRESSION )
 
 LITERAL -> literal_string
 
