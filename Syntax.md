@@ -4,17 +4,24 @@
 
 `S32` is C's `int` on most modern platforms. `U128` is C's `unsigned long long`.
 
-Implicit conversion between types is only possible if the destination type can hold *all* values the source type can. As such, `U8` is implicitly convertible to all other unsigned types, as well as `S16` and higher, but not to `S8`, as the later cannot hold the numbers 128 through 255. Signed types cannot be implicitly converted to unsigned types regardless of width.
+Implicit conversion between types is only possible if the destination type can hold *all* values the source type can. As such, `U8` is implicitly convertible to all other unsigned types, as well as `S16` and higher, but not to `S8`, as the later cannot hold the numbers 128 through 255. Signed types cannot be implicitly converted to unsigned types regardless of width. The actual rules are somewhat more complicated, and are covered in [here](/Practical/practical-sa/wiki/Implicit-casts).
 
-Integer literals are automatically the smallest size that may hold them. To allow implicit conversion between, e.g., `0` and `S8`, integer literals may be of special internal use only types. These are `__U7`, `__U15`, `__U31`, `__U63` and `__U127`. Examples:
-
-`0` is of type `__U7`, and is thus implicitly convertible to all user accessible types. `128` is of type `U8`, as is `255`. `256` is of type `__U15`.
+Integer literals without an expected types are automatically the smallest size that may hold them. In case both a signed and an unsigned type fit this bill, the unsigned type is preferred.
 
 # Statements and Expressions
 
 ## Expressions
 
 An expression is any sequence of operations or values that result in a value. This is, pretty much, the same was expressions are defined in any other language.
+
+### Casts
+
+All casts are of the form `keyword!type(expression)`. The keyword identifies the type of cast used:
+
+| Keyword | Cast name   | Description
+|---------|-------------|------------
+|`expect` | Safe cast   | Hard set expected result type for contained expression.
+|`cast`   | Static cast | Change the static type to `type` while preserving the semantic value as best the type allows.
 
 ## Statements
 
