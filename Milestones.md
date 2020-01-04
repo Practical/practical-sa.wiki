@@ -7,7 +7,7 @@
 * "Hello, world" running
 * Integer operations
 * Floating point
-* Conditional
+* Conditional ✓
 * Loops
 
 ## The 1980's are calling
