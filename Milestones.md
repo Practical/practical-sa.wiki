@@ -5,7 +5,7 @@
 * Integer literals ✓
 * String literals
 * "Hello, world" running
-* Integer operations
+* Integer operations ✓
 * Floating point
 * Conditional ✓
 * Loops
